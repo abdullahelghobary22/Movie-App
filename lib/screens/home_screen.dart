@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
+import 'profile_screen.dart';
 import '../cubits/movie_cubits.dart';
 import '../models/movie.dart';
 import '../theme.dart';
@@ -36,7 +36,7 @@ class HomeScreen extends StatelessWidget {
           color: kAccent,
           onRefresh: context.read<HomeCubit>().load,
           child: ListView(padding: const EdgeInsets.only(bottom: 16), children: [
-            _header(),
+            _header(context),
             _searchBar(),
             const SizedBox(height: 12),
             _featured(context, featured),
@@ -49,17 +49,21 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _header() => const Padding(
-        padding: EdgeInsets.fromLTRB(16, 8, 16, 12),
+  Widget _header(BuildContext context) => Padding(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
         child: Row(children: [
-          Icon(Icons.movie_filter, color: kAccent, size: 26),
-          SizedBox(width: 9),
-          Text('CineScope', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
-          Spacer(),
-          CircleAvatar(
-            radius: 20,
-            backgroundColor: kCard,
-            child: Icon(Icons.person_outline, color: kMuted),
+          const Icon(Icons.movie_filter, color: kAccent, size: 26),
+          const SizedBox(width: 9),
+          const Text('CineScope', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+          const Spacer(),
+          GestureDetector(
+            onTap: () => Navigator.of(context)
+                .push(MaterialPageRoute(builder: (_) => const ProfileScreen())),
+            child: const CircleAvatar(
+              radius: 20,
+              backgroundColor: kCard,
+              child: Icon(Icons.person_outline, color: kMuted),
+            ),
           ),
         ]),
       );
